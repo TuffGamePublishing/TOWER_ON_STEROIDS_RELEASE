@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}TOWER ON STEROIDS{% endblock %}
+{% block content %}
+{% static 'modes_bg.png' as modes_background %}
+<div class="square-page image-page" style="background-image: url('{{ modes_background }}'); overflow: hidden;">
+  <div class="mode-images">
+    <a href="{% url 'pregame' %}?mode=mode6"><img src="{% static 'button_mode6.png' %}" alt="6" onerror="this.parentNode.textContent='6'"></a>
+    <a href="{% url 'pregame' %}?mode=mode5"><img src="{% static 'button_mode5.png' %}" alt="5" onerror="this.parentNode.textContent='5'"></a>
+    <a href="{% url 'pregame' %}?mode=mode4"><img src="{% static 'button_mode4.png' %}" alt="4" onerror="this.parentNode.textContent='4'"></a>
+    <a href="{% url 'pregame' %}?mode=mode3"><img src="{% static 'button_mode3.png' %}" alt="3" onerror="this.parentNode.textContent='3'"></a>
+    <a href="{% url 'pregame' %}?mode=mode2"><img src="{% static 'button_mode2.png' %}" alt="2" onerror="this.parentNode.textContent='2'"></a>
+    <a href="{% url 'pregame' %}?mode=mode1"><img src="{% static 'button_mode1.png' %}" alt="1" onerror="this.parentNode.textContent='1'"></a>
+    <a href="{% url 'extreme_menu' %}" data-scale="0.5"><img src="{% static 'button_extreme.png' %}" alt="EX" onerror="this.parentNode.textContent='EX'"></a>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const area = document.querySelector('.mode-images');
+    if (!area) return;
+
+    const buttons = Array.from(area.querySelectorAll('a'));
+    const moveButton = (button) => {
+      const minX = -button.offsetWidth; const minY = -button.offsetHeight;
+      const duration = 300 + Math.random() * 450;
+      button.style.transition = `transform ${duration}ms linear`;
+      const x = minX + Math.random() * (area.clientWidth - minX);
+      const y = minY + Math.random() * (area.clientHeight - minY);
+      const scale = Number(button.dataset.scale) || 1;
+      button.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      window.setTimeout(() => moveButton(button), duration);
+    };
+
+    buttons.forEach(moveButton);
+    window.addEventListener('resize', () => buttons.forEach(moveButton));
+  });
+</script>
+{% endblock %}

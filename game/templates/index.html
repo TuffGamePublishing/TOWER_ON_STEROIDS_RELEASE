@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOWER ON STEROIDS</title>
+  <link rel="stylesheet" href="{% static 'pages.css' %}">
+  <style>
+    #top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 10px 16px;
+      background: transparent;
+      z-index: 5;
+      pointer-events: none;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <div id="stage">
+      <canvas id="game"></canvas>
+      <div id="top">
+        <div id="livesHud"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.GAME_CONFIG = {
+      mode: "{{ mode|escapejs }}",
+      gameOverUrl: "{% url 'game_over' %}",
+      victoryUrl: "{% url 'victory' %}",
+      static: {
+        player: "{% static 'player.png' %}",
+        bullet: "{% static 'bullet.png' %}",
+        background: "{% static 'background.png' %}",
+        backgroundFallback: "{% static 'background.jpg' %}",
+        backgrounds: {
+          mode1: "{% static 'background_mode1.png' %}",
+          mode2: "{% static 'background_mode2.png' %}",
+          mode3: "{% static 'background_mode3.png' %}",
+          mode4: "{% static 'background_mode4.png' %}",
+          mode5: "{% static 'background_mode5.png' %}",
+          mode6: "{% static 'background_mode6.png' %}",
+          ex_mode1: "{% static 'background_ex_mode1.png' %}",
+          ex_mode2: "{% static 'background_ex_mode2.png' %}",
+          ex_mode3: "{% static 'background_ex_mode3.png' %}",
+          ex_mode4: "{% static 'background_ex_mode4.png' %}",
+          ex_mode5: "{% static 'background_ex_mode5.png' %}",
+        }
+      }
+    };
+  </script>
+  <script src="{% static 'game.js' %}?v={% now 'U' %}"></script>
+</body>
+</html>

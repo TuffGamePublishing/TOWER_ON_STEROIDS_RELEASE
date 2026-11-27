@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}TOWER ON STEROIDS{% endblock %}
+{% block content %}
+{% static "victory.png" as victory %}
+<div class="square-page image-page pregame-page" style="background-image: url('{{ victory }}');">
+  <a class="img-btn play-img pregame-play" href="{% url 'menu' %}">
+    <img src="{% static 'victory_button.png' %}" alt="Продовжити" onerror="this.parentNode.textContent='Продовжити'">
+  </a>
+</div>
+{% endblock %}

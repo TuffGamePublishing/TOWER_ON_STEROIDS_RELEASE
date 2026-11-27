@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}TOWER ON STEROIDS{% endblock %}
+{% block content %}
+{% if mode == "mode1" %}
+  {% static "pregame_mode1.png" as pregame_background %}
+{% elif mode == "mode2" %}
+  {% static "pregame_mode2.png" as pregame_background %}
+{% elif mode == "mode3" %}
+  {% static "pregame_mode3.png" as pregame_background %}
+{% elif mode == "mode4" %}
+  {% static "pregame_mode4.png" as pregame_background %}
+{% elif mode == "mode5" %}
+  {% static "pregame_mode5.png" as pregame_background %}
+{% elif mode == "mode6" %}
+  {% static "pregame_mode6.png" as pregame_background %}
+{% elif mode == "ex_mode1" %}
+  {% static "pregame_ex_mode1.png" as pregame_background %}
+{% elif mode == "ex_mode2" %}
+  {% static "pregame_ex_mode2.png" as pregame_background %}
+{% elif mode == "ex_mode3" %}
+  {% static "pregame_ex_mode3.png" as pregame_background %}
+{% elif mode == "ex_mode4" %}
+  {% static "pregame_ex_mode4.png" as pregame_background %}
+{% else %}
+  {% static "pregame_ex_mode5.png" as pregame_background %}
+{% endif %}
+<div class="square-page image-page pregame-page" style="background-image: url('{{ pregame_background }}');">
+  <a class="img-btn play-img pregame-play" href="{% url 'play' %}?mode={{ mode|urlencode }}">
+    <img src="{% static 'play_button.png' %}" alt="Грати" onerror="this.parentNode.textContent='Грати'">
+  </a>
+</div>
+{% endblock %}

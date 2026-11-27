@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}TOWER ON STEROIDS{% endblock %}
+{% block content %}
+{% static "menu.png" as menu_background %}
+<style>
+  @keyframes menu-background-jitter {
+    0%, 100% { background-position: 0 0; }
+    25% { background-position: 100px -50px; }
+    50% { background-position: -50px 100px; }
+    75% { background-position: 50px 50px; }
+  }
+  @keyframes menu-element-jitter {
+    0%, 100% { translate: 0 0; }
+    25% { translate: 20px -10px; }
+    50% { translate: -10px 20px; }
+    75% { translate: 10px 10px; }
+  }
+  .square-page.image-page { animation: menu-background-jitter 120ms steps(1, end) infinite; }
+  .square-page.image-page .deco-a,
+  .square-page.image-page .play-img { animation: menu-element-jitter 100ms steps(1, end) infinite; }
+</style>
+<div class="square-page image-page" style="background-image: url('{{ menu_background }}');">
+  <img class="deco deco-a" src="{% static 'logo.png' %}" alt="" style="top: 0; left: 50%; transform: translateX(-50%) translateY(+100%) scale(3.5);" onerror="this.style.display='none'">
+  <a class="img-btn play-img" href="{% url 'modes' %}" style="display: inline-block; transform: translateY(200px);">
+    <img src="{% static 'play_button.png' %}" alt="Play" onerror="this.parentNode.textContent='Play'">
+  </a>
+</div>
+{% endblock %}

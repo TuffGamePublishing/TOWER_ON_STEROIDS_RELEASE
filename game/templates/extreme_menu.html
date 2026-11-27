@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}TOWER ON STEROIDS{% endblock %}
+{% block content %}
+{% static "ex.png" as menu_background %}
+<div class="square-page image-page" style="background-image: url('{{ menu_background }}');">
+  <img class="deco deco-flames" src="{% static 'flames.gif' %}" alt="" onerror="this.style.display='none'">
+  <div class="menu-top-images" aria-hidden="true">
+    <img src="{% static 'logo.png' %}" alt="" onerror="this.style.display='none'">
+    <img src="{% static 'ex_logo.gif' %}" alt="" onerror="this.style.display='none'">
+  </div>
+  <div class="page-fade" aria-hidden="true"></div>
+  <div class="menu-carousel" aria-label="Menu options">
+    <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous option" data-step="-1">
+      <img src="{% static 'arrow.png' %}" alt="">
+    </button>
+    <div class="carousel-items">
+      <a class="carousel-item active" href="{% url 'pregame' %}?mode=ex_mode1"><img        src="{% static 'button_ex_mode1.png' %}" alt="1" onerror="this.parentNode.textContent='1'"></a>
+      <a class="carousel-item"        href="{% url 'pregame' %}?mode=ex_mode2" hidden><img src="{% static 'button_ex_mode2.png' %}" alt="2" onerror="this.parentNode.textContent='2'"></a>
+      <a class="carousel-item"        href="{% url 'pregame' %}?mode=ex_mode3" hidden><img src="{% static 'button_ex_mode3.png' %}" alt="3" onerror="this.parentNode.textContent='3'"></a>
+      <a class="carousel-item"        href="{% url 'pregame' %}?mode=ex_mode4" hidden><img src="{% static 'button_ex_mode4.png' %}" alt="4" onerror="this.parentNode.textContent='4'"></a>
+      <a class="carousel-item"        href="{% url 'pregame' %}?mode=ex_mode5" hidden><img src="{% static 'button_ex_mode5.png' %}" alt="5" onerror="this.parentNode.textContent='5'"></a>
+      <a class="carousel-item mode6-item" href="{% url 'pregame' %}?mode=ex_mode6" hidden><img src="{% static 'button_ex_mode6.png' %}" alt="6" onerror="this.parentNode.textContent='6'"><img class="mode6-overlay" src="{% static 'end.png' %}" alt="" aria-hidden="true"></a>
+    </div>
+    <button class="carousel-arrow carousel-next" type="button" aria-label="Next option" data-step="1">
+      <img src="{% static 'arrow.png' %}" alt="">
+    </button>
+  </div>
+  <a class="menu-back" href="/"><img src="{% static 'back_button.png' %}" alt="Menu"></a>
+</div>
+<style>
+  .page-fade { position: absolute; inset: 0; z-index: 10; background: #000; pointer-events: none; animation: page-fade-out 9.0s ease-out forwards; }
+  @keyframes page-fade-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+  .menu-top-images { position: absolute; top: 1rem; left: 50%; z-index: 1; display: grid; place-items: center; transform: translateX(-50%) translateY(72px) scale(3.0) ; pointer-events: none; opacity: 1; }
+  .menu-top-images img { grid-area: 1 / 1; display: block; width: min(36vw, 240px); max-height: 180px; object-fit: contain; opacity: 0.25; }
+  .menu-top-images img:nth-child(2) { transform: translateY(32px) scale(1.2); opacity: 0.85; }
+  .deco-flames { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; pointer-events: none; }
+  .menu-carousel { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; }
+  .carousel-items { position: relative; display: grid; place-items: center; min-width: 180px; min-height: 64px; overflow: visible; }
+  .carousel-item { grid-area: 1 / 1; color: white; text-align: center; text-decoration: none; font: inherit; pointer-events: auto; }
+  .carousel-item img { display: block; width: min(72vw, 495px); max-height: min(64vw, 440px); object-fit: contain; }
+  .mode6-item { position: relative; pointer-events: none; }
+  .mode6-item > img:first-child { opacity: 1; }
+  .mode6-item .mode6-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 250%;
+    height: 250%;
+    opacity: .75;
+    transform: translate(-50%, -50%) rotate(12deg);
+    pointer-events: none;
+    object-fit: contain;
+  }
+  .carousel-item:not(:has(img)) { padding: .8rem 1.4rem; border: 2px solid white; border-radius: .5rem; background: rgba(0, 0, 0, .65); font-size: 1.25rem; }
+  .carousel-arrow { position: absolute; top: 50%; display: grid; place-items: center; width: auto; height: auto; padding: 0; border: 0; background: transparent; cursor: pointer; transform: translateY(-50%); pointer-events: auto; }
+  .carousel-arrow img { display: block; width: 60px; height: 60px; }
+  .carousel-previous img { transform: rotate(180deg); }
+  .carousel-previous { left: 1rem; }
+  .carousel-next { right: 1rem; }
+  .menu-back { position: absolute; bottom: 1.25rem; left: 50%; z-index: 3; transform: translateX(-50%); }
+  .menu-back img { display: block; max-width: min(40vw, 220px); height: auto; }
+  .menu-back:hover { background: rgba(0, 0, 0, .85); }
+</style>
+<script>
+  (() => {
+    const page = document.currentScript.previousElementSibling.previousElementSibling;
+    const carousel = page.querySelector('.menu-carousel');
+    const items = Array.from(carousel.querySelectorAll('.carousel-item'));
+    let active = 0;
+    let transitioning = false;
+    carousel.querySelectorAll('.carousel-arrow').forEach((arrow) => {
+      arrow.addEventListener('click', () => {
+        if (transitioning) return;
+        transitioning = true;
+        const step = Number(arrow.dataset.step);
+        const previousItem = items[active];
+        const nextIndex = (active + step + items.length) % items.length;
+        const nextItem = items[nextIndex];
+        const distance = carousel.clientWidth + 20;
+        previousItem.hidden = false;
+        nextItem.hidden = false;
+        active = nextIndex;
+        items.forEach((item, index) => item.classList.toggle('active', index === active));
+        previousItem.animate(
+          [{ transform: 'translateX(0) scale(1)' }, { transform: 'translateX(' + (-step * distance) + 'px) scale(.94)' }],
+          { duration: 900, easing: 'ease-out' }
+        ).onfinish = () => {
+          previousItem.hidden = true;
+        };
+        nextItem.animate(
+          [{ transform: 'translateX(' + (step * distance) + 'px) scale(.94)' }, { transform: 'translateX(0) scale(1)' }],
+          { duration: 900, easing: 'ease-out' }
+        ).onfinish = () => { transitioning = false; };
+      });
+    });
+  })();
+</script>
+{% endblock %}

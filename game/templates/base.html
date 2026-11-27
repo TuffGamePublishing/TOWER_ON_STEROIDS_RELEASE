@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TOWER ON STEROIDS{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'pages.css' %}">
+</head>
+<body>
+  <div id="wrap">
+    <div id="stage" class="page-stage">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>
